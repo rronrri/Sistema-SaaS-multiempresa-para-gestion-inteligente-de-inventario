@@ -15,6 +15,9 @@ Construir un SaaS B2B multi-tenant de inventario con frontend React, API funcion
 - PostgreSQL crea tablas reales desde `infra/postgres/001_schema.sql`.
 - Redis guarda cache, eventos y metricas operativas.
 - Docker levanta web, API, PostgreSQL, pgAdmin, Redis y RedisInsight.
+- El proyecto quedo ubicado en la carpeta `Desktop\Trabajo\PruebaTecnicaInventario\SistemaInventario`.
+- El repositorio Git local esta en rama `main`.
+- El remoto configurado es `https://github.com/rronrri/Proyectos.git`.
 
 ## Completado
 
@@ -38,7 +41,7 @@ Construir un SaaS B2B multi-tenant de inventario con frontend React, API funcion
 - Boton de cierre de sesion movido al header superior derecho.
 - Eliminacion de memberships de usuario desde panel admin.
 - Pulido visual de header, tablas, metricas, botones y estados.
-- Eliminacion de empresas desde la barra lateral para rol OWNER.
+- Eliminacion de empresas desde menu de acciones para rol OWNER.
 - Eliminacion logica de productos del catalogo validando stock cero.
 - Creacion automatica de cuenta ADMIN mnemotecnica por cada empresa nueva.
 - Limpieza de archivos obsoletos del prototipo en memoria y compose duplicado.
@@ -49,18 +52,27 @@ Construir un SaaS B2B multi-tenant de inventario con frontend React, API funcion
 - Panel Admin oculta memberships OWNER y login muestra solo acceso inicial del owner.
 - Bloqueo de auto-eliminacion de cuenta admin en API y UI.
 - Guia completa de demostracion en vivo y checklist de cumplimiento en `docs/guia-demostracion-en-vivo.md`.
+- Documento corto de ejecucion creado en `docs/ejecucion-del-programa.md`.
+- Correccion CORS para permitir `X-User-Id` en el API y habilitar creacion/eliminacion de usuarios desde el panel Admin.
+- Validacion manual de creacion de usuario desde `POST /api/users`.
+- Limpieza del usuario de prueba creado durante la validacion.
+- Commit inicial creado: `c9b6e2f Implementacion inicial de InventoryFlow para prueba tecnica`.
+- Commit de correccion Admin creado: `22d8cca Corrige creacion de usuarios desde el panel admin`.
 
 ## En progreso
 
-- Revisión manual del flujo completo por el usuario.
+- Revision manual del flujo completo por el usuario.
 - Endurecimiento de autenticacion real y pruebas automatizadas.
+- Push a GitHub pendiente por permisos de la cuenta autenticada localmente.
 
 ## Proximas tareas recomendadas
 
-1. Agregar autenticacion real con JWT y memberships.
-2. Agregar tests automatizados de aislamiento por tenant y RBAC.
-3. Agregar contrato OpenAPI o cliente generado.
-4. Agregar herramienta formal de migraciones para produccion.
+1. Subir el repositorio a GitHub con una cuenta que tenga permisos sobre `rronrri/Proyectos`.
+2. Ejecutar una revision final de demo desde el frontend.
+3. Agregar autenticacion real con JWT y memberships.
+4. Agregar tests automatizados de aislamiento por tenant y RBAC.
+5. Agregar contrato OpenAPI o cliente generado.
+6. Agregar herramienta formal de migraciones para produccion.
 
 ## Plantilla de cierre de sesion
 
@@ -79,13 +91,13 @@ Al cerrar una sesion de Codex, actualizar:
 
 - Fecha: 2026-05-26.
 - Developer/sesion: Codex.
-- Objetivo: Convertir el proyecto en una app funcional con React, API, PostgreSQL y Redis.
-- Archivos modificados: `apps/`, `infra/`, `docs/`, `CODEX.md`, `README.md`, `compose.yaml`.
-- Decisiones tomadas: usar React + Vite para frontend; API Node funcional respaldada por PostgreSQL y Redis; schema por tenant; Redis como cache/event stream.
-- Pruebas ejecutadas: `node --check` para archivos JS de API; verificacion HTTP de API; verificacion de tablas PostgreSQL.
-- Riesgos: falta autenticacion real; `X-Tenant-Id` y `X-Role` son simulacion para la prueba.
-- Siguiente paso: probar creacion de empresa, producto y movimiento desde frontend, y verificar tablas en pgAdmin/keys en RedisInsight.
-- Usuarios de prueba: `owner`, `admin`, `manager`, `operator`, `viewer` con dominio `@inventoryflow.dev` y password `demo123`.
+- Objetivo: Dejar InventoryFlow AI listo para demostracion, ejecucion local con Docker y entrega por repositorio.
+- Archivos modificados: `apps/`, `infra/`, `docs/`, `CODEX.md`, `README.md`, `TAREAS.md`, `compose.yaml`.
+- Decisiones tomadas: usar React + Vite para frontend; API Node funcional respaldada por PostgreSQL y Redis; schema por tenant; Redis como cache/event stream; documentacion corta separada para ejecucion.
+- Pruebas ejecutadas: verificacion HTTP de API; verificacion de tablas PostgreSQL; validacion CORS `OPTIONS /api/users`; creacion y eliminacion de usuario Admin por API; reconstruccion de contenedor API.
+- Riesgos: falta autenticacion real; `X-Tenant-Id`, `X-Role` y `X-User-Id` son simulacion para la prueba; push a GitHub requiere permisos correctos.
+- Siguiente paso: subir a GitHub con una cuenta que tenga permisos sobre `rronrri/Proyectos` y ejecutar una revision final de demo desde frontend.
+- Usuarios de prueba: cuenta owner inicial `owner@inventoryflow.dev` con password `demo123`; cada empresa nueva genera su propio admin mnemotecnico.
 
 ## Reglas para futuras sesiones
 
