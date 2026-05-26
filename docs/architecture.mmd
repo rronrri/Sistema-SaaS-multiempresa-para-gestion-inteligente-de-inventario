@@ -1,0 +1,31 @@
+flowchart TB
+  User["Usuario web"] --> Web["Next.js Web App"]
+  Web --> API["NestJS API"]
+
+  API --> Auth["Auth Module"]
+  API --> Tenant["Tenant Guard + Tenant Context"]
+  API --> RBAC["RBAC / Policy Guard"]
+  API --> Domain["Domain Modules"]
+
+  Auth --> IdP["Auth0 / Clerk / Cognito"]
+  Tenant --> Control["PostgreSQL public schema<br/>tenants, users, memberships"]
+  RBAC --> Control
+
+  Domain --> Catalog["Catalog Module"]
+  Domain --> Inventory["Inventory Module"]
+  Domain --> Procurement["Procurement Module"]
+  Domain --> Reports["Reporting Module"]
+  Domain --> Audit["Audit Module"]
+
+  Catalog --> TenantDb["PostgreSQL tenant schemas<br/>tenant_a.*, tenant_b.*, tenant_c.*"]
+  Inventory --> TenantDb
+  Procurement --> TenantDb
+  Reports --> TenantDb
+  Audit --> Control
+
+  API --> Redis["Redis + BullMQ"]
+  Redis --> Jobs["Import jobs, low stock alerts, async reports"]
+  Jobs --> TenantDb
+
+  API --> Observability["Sentry + OpenTelemetry + Logs"]
+  API --> Storage["S3-compatible storage<br/>CSV imports, exports"]
